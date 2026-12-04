@@ -1,0 +1,29 @@
+name: habitat_rural
+description: Application de remplissage des annexes 05 et 06
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # قاعدة البيانات
+  sqflite: ^2.3.0
+  sqflite_common_ffi: ^2.3.0 
+  path: ^1.8.3
+  path_provider: ^2.1.1
+  # توليد وتعديل PDF
+  syncfusion_flutter_pdf: ^23.1.36
+  # مشاركة الملفات
+  share_plus: ^7.2.1
+  # واجهة المستخدم والتنسيق
+  google_fonts: ^6.1.0
+  intl: ^0.18.1
+  url_launcher: ^6.2.5 #
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/templates/
