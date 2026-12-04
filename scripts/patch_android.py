@@ -1,5 +1,5 @@
 """Adapte le projet Android généré par `flutter create` :
- - Android Gradle Plugin 8.6 + Gradle 8.7 + compileSdk 35
+ - Android Gradle Plugin 8.6 + Gradle 8.7 + compileSdk 35 + NDK 26
  - Kotlin récent
  - désucrage Java (nécessaire pour certaines libs)
 """
@@ -56,7 +56,7 @@ edit("settings.gradle.kts", lambda s: re.sub(
 edit("build.gradle", kotlin_legacy)
 
 
-# 2) Désucrage et compileSdk
+# 2) Désucrage, compileSdk et NDK
 def desugar(s):
     if "coreLibraryDesugaringEnabled" not in s:
         s = re.sub(r"(compileOptions\s*\{)", r"\1\n        coreLibraryDesugaringEnabled true", s, count=1)
@@ -70,6 +70,11 @@ def desugar(s):
     # compileSdk 35
     s = re.sub(r"compileSdkVersion\s+flutter\.compileSdkVersion", "compileSdkVersion 35", s)
     s = re.sub(r"compileSdk\s*=?\s*flutter\.compileSdkVersion", "compileSdk = 35", s)
+    
+    # إضافة NDK Version هنا
+    if "ndkVersion" not in s:
+        s = re.sub(r"(android\s*\{)", r'\1\n    ndkVersion = "26.1.10909125"', s, count=1)
+
     # Désactive lintVital
     if "checkReleaseBuilds" not in s:
         s = re.sub(r"(android\s*\{)", r"\1\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }", s, count=1)
@@ -81,7 +86,6 @@ edit("app/build.gradle", desugar)
 
 # 3) Manifeste (Permissions de base)
 def manifest(s):
-    # لا نحتاج انترنت أو إشعارات في هذا التطبيق، لكن نترك الهيكل إن احتجته لاحقاً
     perms = [] 
     for perm in perms:
         if perm not in s:
