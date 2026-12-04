@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  FLUTTER_VERSION: '3.24.0' # يفضل استخدام إصدار مستقر مثل ما فعلت
+  FLUTTER_VERSION: '3.24.0'
 
 jobs:
   build-windows:
@@ -29,11 +29,6 @@ jobs:
 
       - name: Add Windows platform support (if missing)
         run: flutter create --platforms=windows --no-overwrite .
-
-      # اختياري: إذا كان لديك أيقونة app_icon.ico في مجلد assets
-       - name: Apply HabitatRural icon (Windows)
-         shell: pwsh
-         run: Copy-Item -Force assets\app_icon.ico windows\runner\resources\app_icon.ico
 
       - name: Install dependencies
         run: flutter pub get
