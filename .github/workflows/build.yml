@@ -27,8 +27,9 @@ jobs:
       - name: Enable Windows desktop
         run: flutter config --enable-windows-desktop
 
+      # التعديل هنا: إضافة اسم المشروع الصريح
       - name: Add Windows platform support (if missing)
-        run: flutter create --platforms=windows --no-overwrite .
+        run: flutter create --platforms=windows --no-overwrite --project-name habitat_rural .
 
       - name: Install dependencies
         run: flutter pub get
@@ -88,8 +89,9 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
+      # التعديل هنا: إضافة اسم المشروع الصريح
       - name: Add Android platform support (if missing)
-        run: flutter create --platforms=android --no-overwrite .
+        run: flutter create --platforms=android --no-overwrite --project-name habitat_rural .
 
       - name: Patch Android project (Kotlin, desugaring)
         run: python3 scripts/patch_android.py
