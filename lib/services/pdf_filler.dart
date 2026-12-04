@@ -10,6 +10,16 @@ class PdfFiller {
     return date != null ? DateFormat('dd/MM/yyyy').format(date) : '';
   }
 
+  // دالة مساعدة للبحث عن الحقل بالاسم
+  static PdfField? _getField(PdfForm form, String name) {
+    for (int i = 0; i < form.fields.count; i++) {
+      if (form.fields[i]!.name == name) {
+        return form.fields[i];
+      }
+    }
+    return null;
+  }
+
   static Future<List<int>> fillAnnexe05({
     required Beneficiaire b,
     required String montantChiffre,
@@ -22,14 +32,16 @@ class PdfFiller {
     final PdfForm form = document.form;
 
     void setText(String name, String value) {
-      if (form.fields[name] != null && form.fields[name] is PdfTextBoxField) {
-        (form.fields[name] as PdfTextBoxField).text = value;
+      final field = _getField(form, name);
+      if (field != null && field is PdfTextBoxField) {
+        field.text = value;
       }
     }
 
     void setCheckBox(String name, bool isChecked) {
-      if (form.fields[name] != null && form.fields[name] is PdfCheckBoxField) {
-        (form.fields[name] as PdfCheckBoxField).isChecked = isChecked;
+      final field = _getField(form, name);
+      if (field != null && field is PdfCheckBoxField) {
+        field.isChecked = isChecked;
       }
     }
 
@@ -62,14 +74,16 @@ class PdfFiller {
     final PdfForm form = document.form;
 
     void setText(String name, String value) {
-      if (form.fields[name] != null && form.fields[name] is PdfTextBoxField) {
-        (form.fields[name] as PdfTextBoxField).text = value;
+      final field = _getField(form, name);
+      if (field != null && field is PdfTextBoxField) {
+        field.text = value;
       }
     }
 
     void setCheckBox(String name, bool isChecked) {
-      if (form.fields[name] != null && form.fields[name] is PdfCheckBoxField) {
-        (form.fields[name] as PdfCheckBoxField).isChecked = isChecked;
+      final field = _getField(form, name);
+      if (field != null && field is PdfCheckBoxField) {
+        field.isChecked = isChecked;
       }
     }
 
