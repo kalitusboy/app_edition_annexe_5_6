@@ -13,26 +13,29 @@ class PdfGenerator {
 
   static String _formatDate(DateTime? date) => date != null ? DateFormat('dd/MM/yyyy').format(date) : '';
 
-  // رسم الخلفية من JSON
   static Future<List<pw.Widget>> _buildBackground(String jsonPath, pw.Font font) async {
     final String jsonString = await rootBundle.loadString(jsonPath);
     final Map<String, dynamic> data = jsonDecode(jsonString);
     final List<pw.Widget> widgets = [];
 
-    // 1. المستطيلات والخطوط
     if (data['vector_layout'] != null) {
       for (var item in data['vector_layout']) {
         if (item['type'] == 'rectangle' && item['rect_mm'] != null) {
           final r = item['rect_mm'];
-          // رسم المستطيلات الكبيرة (الجداول) بحدود سوداء، والخطوط الصغيرة كتعبئة
+          // إجبار التحويل إلى double
+          final w = (r['width'] as num).toDouble();
+          final h = (r['height'] as num).toDouble();
+          final x = (r['x'] as num).toDouble();
+          final y = (r['y'] as num).toDouble();
+
           widgets.add(
             pw.Positioned(
-              left: m(r['x']), top: m(r['y']),
+              left: m(x), top: m(y),
               child: pw.Container(
-                width: m(r['width']), height: m(r['height']),
+                width: m(w), height: m(h),
                 decoration: pw.BoxDecoration(
-                  color: (r['width'] > 5 || r['height'] > 5) ? null : PdfColors.black,
-                  border: (r['width'] > 5 || r['height'] > 5) ? pw.Border.all(width: 0.5) : null,
+                  color: (w > 5 || h > 5) ? null : PdfColors.black,
+                  border: (w > 5 || h > 5) ? pw.Border.all(width: 0.5) : null,
                 ),
               ),
             )
@@ -40,19 +43,22 @@ class PdfGenerator {
         } else if (item['type'] == 'line' && item['from_mm'] != null) {
           final start = item['from_mm'];
           final end = item['to_mm'];
+          // إجبار التحويل إلى double
+          final x1 = (start[0] as num).toDouble();
+          final y1 = (start[1] as num).toDouble();
+          final x2 = (end[0] as num).toDouble();
+          final y2 = (end[1] as num).toDouble();
+
+          final w = (x2 - x1).abs();
+          final h = (y2 - y1).abs();
+
           widgets.add(
             pw.Positioned(
-              left: m(start[0]), top: m(start[1]),
-              child: pw.CustomPaint(
-                size: PdfPoint((end[0] - start[0]).abs() * mmToPt, (end[1] - start[1]).abs() * mmToPt),
-                painter: (PdfGraphics canvas, PdfPoint size) {
-                  canvas
-                    ..setColor(PdfColors.black)
-                    ..setLineWidth(0.5)
-                    ..moveTo(0, 0)
-                    ..lineTo(size.x, size.y)
-                    ..strokePath();
-                },
+              left: m(x1 < x2 ? x1 : x2), top: m(y1 < y2 ? y1 : y2),
+              child: pw.Container(
+                width: m(w == 0 ? 0.3 : w), // خط عمودي
+                height: m(h == 0 ? 0.3 : h), // خط أفقي
+                color: PdfColors.black,
               ),
             )
           );
@@ -60,21 +66,23 @@ class PdfGenerator {
       }
     }
 
-    // 2. النصوص الثابتة
     if (data['static_text_spans'] != null) {
       for (var item in data['static_text_spans']) {
         final bbox = item['bbox_mm'];
-        final text = item['text'];
-        final fontSize = (item['font_size_pt'] ?? 10).toDouble();
+        final text = item['text'] ?? '';
+        final fontSize = (item['font_size_pt'] as num?)?.toDouble() ?? 10.0;
         final isBold = (item['font'] ?? '').toString().contains('Bold');
+        
+        final x = (bbox[0] as num).toDouble();
+        final y = (bbox[1] as num).toDouble();
 
         if (text.toString().trim().isEmpty) continue;
 
         widgets.add(
           pw.Positioned(
-            left: m(bbox[0]), top: m(bbox[1]),
+            left: m(x), top: m(y),
             child: pw.Text(
-              text,
+              text.toString(),
               style: pw.TextStyle(
                 font: font, fontSize: fontSize,
                 fontWeight: isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
@@ -87,7 +95,6 @@ class PdfGenerator {
     return widgets;
   }
 
-  // دالة كتابة البيانات
   static pw.Widget _buildData(String text, double xMm, double yMm, double fontSize, pw.Font font, {bool isBold = false, double? widthMm}) {
     if (text.trim().isEmpty) return pw.SizedBox();
     return pw.Positioned(
@@ -103,7 +110,6 @@ class PdfGenerator {
     );
   }
 
-  // دالة مربعات الاختيار
   static pw.Widget _buildCheckBox(bool isChecked, double xMm, double yMm) {
     return pw.Positioned(
       left: m(xMm), top: m(yMm),
