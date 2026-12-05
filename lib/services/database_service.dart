@@ -13,12 +13,11 @@ class DatabaseService {
 
   static Future<Database> _initDB() async {
     final dbPath = await getDatabasesPath();
-    final path = join(dbPath, 'habitat_rural_v12.db'); // غيرنا اسم القاعدة لتفادي التعارض
+    final path = join(dbPath, 'habitat_rural_v2.db'); // غيرنا الاسم لتجنب التعارض
 
     return await openDatabase(
       path, version: 1,
       onCreate: (db, version) async {
-        // جدول المستفيدين
         await db.execute('''
           CREATE TABLE beneficiaires (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,32 +28,27 @@ class DatabaseService {
             dateDecision TEXT NOT NULL
           )
         ''');
-        // جدول طلبات الصرف (ملحق 05)
         await db.execute('''
           CREATE TABLE demandes_paiement (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             beneficiaire_code TEXT NOT NULL,
             dateDemande TEXT NOT NULL,
             montant REAL NOT NULL,
-            tranche TEXT NOT NULL,
-            FOREIGN KEY (beneficiaire_code) REFERENCES beneficiaires (code)
+            tranche TEXT NOT NULL
           )
         ''');
-        // جدول محاضر المعاينة (ملحق 06)
         await db.execute('''
           CREATE TABLE proces_verbaux (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             beneficiaire_code TEXT NOT NULL,
             dateVisite TEXT NOT NULL,
-            numeroPermis TEXT NOT NULL,
-            FOREIGN KEY (beneficiaire_code) REFERENCES beneficiaires (code)
+            numeroPermis TEXT NOT NULL
           )
         ''');
       },
     );
   }
 
-  // البحث بالرمز الكامل لتفادي التكرار
   static Future<Beneficiaire?> searchByCode(String exactCode) async {
     final db = await database;
     final result = await db.query('beneficiaires', where: 'code = ?', whereArgs: [exactCode], limit: 1);
@@ -62,7 +56,6 @@ class DatabaseService {
     return null;
   }
 
-  // البحث بآخر 5 أرقام (يعيد قائمة لتفادي الأخطاء)
   static Future<List<Beneficiaire>> searchByLast5(String last5) async {
     final db = await database;
     final result = await db.query('beneficiaires', where: 'code LIKE ?', whereArgs: ['%$last5']);
