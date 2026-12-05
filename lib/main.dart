@@ -410,7 +410,7 @@ class _AnnexFormState extends State<AnnexForm> {
                         children: [
                           Text('معاينة تلقائية:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue[800])),
                           const SizedBox(height: 8),
-                          Text('• الشطر الأول: ${_previewLogic!.rubique1} - ${_previewLogic!.pct1Num}'),
+                          Text('• الشطر الأول: ${_previewLogic!.rubrique1} - ${_previewLogic!.pct1Num}'),
                           Text('• الشطر الثاني: ${_previewLogic!.rubrique2} - ${_previewLogic!.pct2Num}'),
                         ],
                       ),
