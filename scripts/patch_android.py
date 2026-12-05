@@ -3,6 +3,9 @@ import re
 import shutil
 
 KOTLIN = "1.9.22"
+AGP = "8.6.0"
+GRADLE = "8.7"
+
 root = pathlib.Path("android")
 
 def edit(path, fn):
@@ -15,67 +18,67 @@ def edit(path, fn):
         print("patched", p)
     return True
 
-# 1) Kotlin & AGP
-def kotlin_settings(s): return re.sub(r'(org\.jetbrains\.kotlin\.android"\s+version\s+")[\d.]+(")', r"\g<1>%s\g<2>" % KOTLIN, s)
-def kotlin_legacy(s): return re.sub(r"(ext\.kotlin_version\s*=\s*')[\d.]+(')", r"\g<1>%s\g<2>" % KOTLIN, s)
+# 1) تحديث settings.gradle أو settings.gradle.kts
+def patch_settings_gradle(s):
+    s = re.sub(r'(id\s*["\']com\.android\.application["\']\s+version\s+["\'])[\d\.]+(["\'])', rf'\g<1>{AGP}\g<2>', s)
+    s = re.sub(r'(id\s*["\']org\.jetbrains\.kotlin\.android["\']\s+version\s+["\'])[\d\.]+(["\'])', rf'\g<1>{KOTLIN}\g<2>', s)
+    return s
 
-AGP = "8.6.0"
-GRADLE = "8.7"
+def patch_settings_gradle_kts(s):
+    s = re.sub(r'(id\s*\(\s*["\']com\.android\.application["\']\s*\)\s*version\s*["\'])[\d\.]+(["\'])', rf'\g<1>{AGP}\g<2>', s)
+    s = re.sub(r'(id\s*\(\s*["\']org\.jetbrains\.kotlin\.android["\']\s*\)\s*version\s*["\'])[\d\.]+(["\'])', rf'\g<1>{KOTLIN}\g<2>', s)
+    return s
 
-def agp_settings(s): return re.sub(r'(com\.android\.application"\s+version\s+")[\d.]+(")', r"\g<1>%s\g<2>" % AGP, s)
-def agp_legacy(s): return re.sub(r"(com\.android\.tools\.build:gradle:)[\d.]+", r"\g<1>%s" % AGP, s)
+edit("settings.gradle", patch_settings_gradle)
+edit("settings.gradle.kts", patch_settings_gradle_kts)
 
-edit("settings.gradle", agp_settings)
-edit("build.gradle", agp_legacy)
-edit("gradle/wrapper/gradle-wrapper.properties", lambda s: re.sub(r"gradle-[\d.]+-(all|bin)\.zip", r"gradle-%s-all.zip" % GRADLE, s))
+# 2) تحديث build.gradle (القديم)
+def patch_build_gradle(s):
+    s = re.sub(r"(com\.android\.tools\.build:gradle:)[\d\.]+", rf"\g<1>{AGP}", s)
+    s = re.sub(r"(ext\.kotlin_version\s*=\s*['\"])[\d\.]+(['\"])", rf"\g<1>{KOTLIN}\g<2>", s)
+    return s
+edit("build.gradle", patch_build_gradle)
 
-edit("settings.gradle", kotlin_settings)
-edit("settings.gradle.kts", lambda s: re.sub(r'(org\.jetbrains\.kotlin\.android"\)?\s*version\s*"?)[\d.]+', r"\g<1>%s" % KOTLIN, s))
-edit("build.gradle", kotlin_legacy)
+# 3) تحديث Gradle Wrapper
+def patch_gradle_wrapper(s):
+    return re.sub(r"gradle-[\d\.]+-(all|bin)\.zip", f"gradle-{GRADLE}-all.zip", s)
+edit("gradle/wrapper/gradle-wrapper.properties", patch_gradle_wrapper)
 
-# 2) Désucrage, compileSdk et NDK
-def build_gradle_patch(s):
+# 4) تحديث app/build.gradle (المكتبات والـ NDK)
+def patch_app_build_gradle(s):
     if "coreLibraryDesugaringEnabled" not in s:
         s = re.sub(r"(compileOptions\s*\{)", r"\1\n        coreLibraryDesugaringEnabled true", s, count=1)
     
     if "desugar_jdk_libs" not in s:
-        dep = "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'\n}\n"
         if re.search(r"^dependencies\s*\{", s, re.M):
             s = re.sub(r"^(dependencies\s*\{)", r"\1\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'", s, count=1, flags=re.M)
         else:
-            s += dep
+            s += "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'\n}\n"
             
-    # compileSdk 35
     s = re.sub(r"compileSdkVersion\s+flutter\.compileSdkVersion", "compileSdkVersion 35", s)
     s = re.sub(r"compileSdk\s*=?\s*flutter\.compileSdkVersion", "compileSdk = 35", s)
     
-    # Force NDK Version (استبدال القيمة الافتراضية أو إضافتها)
+    # إجبار NDK على الإصدار المطلوب
     if "ndkVersion" in s:
-        # إذا كانت القيمة الحالية هي flutter.ndkVersion أو أي شيء آخر، استبدلها
         s = re.sub(r'ndkVersion\s*=\s*["\'].*?["\']', 'ndkVersion = "26.1.10909125"', s)
         s = re.sub(r'ndkVersion\s+flutter\.ndkVersion', 'ndkVersion "26.1.10909125"', s)
+        s = re.sub(r'ndkVersion\s*=\s*flutter\.ndkVersion', 'ndkVersion = "26.1.10909125"', s)
     else:
         s = re.sub(r"(android\s*\{)", r'\1\n    ndkVersion = "26.1.10909125"', s, count=1)
 
-    # Désactive lintVital
     if "checkReleaseBuilds" not in s:
         s = re.sub(r"(android\s*\{)", r"\1\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }", s, count=1)
     return s
 
-edit("app/build.gradle", build_gradle_patch)
-edit("app/build.gradle.kts", build_gradle_patch)
+edit("app/build.gradle", patch_app_build_gradle)
+edit("app/build.gradle.kts", patch_app_build_gradle)
 
-# 3) Manifeste (Permissions) & Label
-def manifest_patch(s):
-    if 'android:label="' not in s:
-        s = re.sub(r"<application", '<application\n        android:label="Habitat Rural"', s, count=1)
-    else:
-        s = re.sub(r'android:label="[^"]*"', 'android:label="Habitat Rural"', s, count=1)
-    return s
+# 5) اسم التطبيق
+def patch_manifest(s):
+    return re.sub(r'android:label="[^"]*"', 'android:label="Habitat Rural"', s, count=1)
+edit("app/src/main/AndroidManifest.xml", patch_manifest)
 
-edit("app/src/main/AndroidManifest.xml", manifest_patch)
-
-# 4) Icônes Android
+# 6) الأيقونات
 icons = pathlib.Path("assets/android_icons")
 if icons.exists():
     for d in icons.iterdir():
