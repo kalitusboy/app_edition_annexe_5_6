@@ -1,4 +1,3 @@
-"""Adapte le projet Android généré par `flutter create`"""
 import pathlib
 import re
 import shutil
@@ -6,11 +5,9 @@ import shutil
 KOTLIN = "1.9.22"
 root = pathlib.Path("android")
 
-
 def edit(path, fn):
     p = root / path
-    if not p.exists():
-        return False
+    if not p.exists(): return False
     s = p.read_text(encoding="utf-8")
     n = fn(s)
     if n != s:
@@ -18,22 +15,15 @@ def edit(path, fn):
         print("patched", p)
     return True
 
-
 # 1) Kotlin & AGP
-def kotlin_settings(s):
-    return re.sub(r'(org\.jetbrains\.kotlin\.android"\s+version\s+")[\d.]+(")', r"\g<1>%s\g<2>" % KOTLIN, s)
-
-def kotlin_legacy(s):
-    return re.sub(r"(ext\.kotlin_version\s*=\s*')[\d.]+(')", r"\g<1>%s\g<2>" % KOTLIN, s)
+def kotlin_settings(s): return re.sub(r'(org\.jetbrains\.kotlin\.android"\s+version\s+")[\d.]+(")', r"\g<1>%s\g<2>" % KOTLIN, s)
+def kotlin_legacy(s): return re.sub(r"(ext\.kotlin_version\s*=\s*')[\d.]+(')", r"\g<1>%s\g<2>" % KOTLIN, s)
 
 AGP = "8.6.0"
 GRADLE = "8.7"
 
-def agp_settings(s):
-    return re.sub(r'(com\.android\.application"\s+version\s+")[\d.]+(")', r"\g<1>%s\g<2>" % AGP, s)
-
-def agp_legacy(s):
-    return re.sub(r"(com\.android\.tools\.build:gradle:)[\d.]+", r"\g<1>%s" % AGP, s)
+def agp_settings(s): return re.sub(r'(com\.android\.application"\s+version\s+")[\d.]+(")', r"\g<1>%s\g<2>" % AGP, s)
+def agp_legacy(s): return re.sub(r"(com\.android\.tools\.build:gradle:)[\d.]+", r"\g<1>%s" % AGP, s)
 
 edit("settings.gradle", agp_settings)
 edit("build.gradle", agp_legacy)
@@ -42,7 +32,6 @@ edit("gradle/wrapper/gradle-wrapper.properties", lambda s: re.sub(r"gradle-[\d.]
 edit("settings.gradle", kotlin_settings)
 edit("settings.gradle.kts", lambda s: re.sub(r'(org\.jetbrains\.kotlin\.android"\)?\s*version\s*"?)[\d.]+', r"\g<1>%s" % KOTLIN, s))
 edit("build.gradle", kotlin_legacy)
-
 
 # 2) Désucrage, compileSdk et NDK
 def build_gradle_patch(s):
@@ -60,7 +49,7 @@ def build_gradle_patch(s):
     s = re.sub(r"compileSdkVersion\s+flutter\.compileSdkVersion", "compileSdkVersion 35", s)
     s = re.sub(r"compileSdk\s*=?\s*flutter\.compileSdkVersion", "compileSdk = 35", s)
     
-    # إضافة NDK Version
+    # إضافة NDK Version بشكل قسري
     if "ndkVersion" not in s:
         s = re.sub(r"(android\s*\{)", r'\1\n    ndkVersion = "26.1.10909125"', s, count=1)
 
@@ -70,9 +59,7 @@ def build_gradle_patch(s):
     return s
 
 edit("app/build.gradle", build_gradle_patch)
-# في حال كان المشروع يستخدم kts
 edit("app/build.gradle.kts", build_gradle_patch)
-
 
 # 3) Manifeste (Permissions) & Label
 def manifest_patch(s):
