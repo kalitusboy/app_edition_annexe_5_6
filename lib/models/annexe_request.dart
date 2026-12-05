@@ -14,6 +14,11 @@ class AnnexeRequest {
   String subdivisionnaire;
   String numeroPermis;
   DateTime datePermis;
+  
+  // هذه الحقول يجب أن تكون موجودة هنا
+  String observation1;
+  String observation2;
+  String observationComp;
 
   AnnexeRequest({
     required this.beneficiaire,
@@ -25,5 +30,8 @@ class AnnexeRequest {
     this.subdivisionnaire = "",
     this.numeroPermis = "",
     DateTime? datePermis,
+    this.observation1 = "",
+    this.observation2 = "",
+    this.observationComp = "",
   }) : datePermis = datePermis ?? DateTime.now();
 }
