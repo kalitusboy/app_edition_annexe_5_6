@@ -49,8 +49,12 @@ def build_gradle_patch(s):
     s = re.sub(r"compileSdkVersion\s+flutter\.compileSdkVersion", "compileSdkVersion 35", s)
     s = re.sub(r"compileSdk\s*=?\s*flutter\.compileSdkVersion", "compileSdk = 35", s)
     
-    # إضافة NDK Version بشكل قسري
-    if "ndkVersion" not in s:
+    # Force NDK Version (استبدال القيمة الافتراضية أو إضافتها)
+    if "ndkVersion" in s:
+        # إذا كانت القيمة الحالية هي flutter.ndkVersion أو أي شيء آخر، استبدلها
+        s = re.sub(r'ndkVersion\s*=\s*["\'].*?["\']', 'ndkVersion = "26.1.10909125"', s)
+        s = re.sub(r'ndkVersion\s+flutter\.ndkVersion', 'ndkVersion "26.1.10909125"', s)
+    else:
         s = re.sub(r"(android\s*\{)", r'\1\n    ndkVersion = "26.1.10909125"', s, count=1)
 
     # Désactive lintVital
