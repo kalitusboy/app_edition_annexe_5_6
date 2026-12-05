@@ -268,9 +268,14 @@ class _AnnexFormState extends State<AnnexForm> {
         await DatabaseService.saveDemande(b.code, _dateDemande ?? DateTime.now(), logic.amount, _getTrancheLabel(_trancheType));
       }
 
+      final pdfBytes = await pdfDoc.save();
+      if (pdfBytes.isEmpty) {
+         _showMsg("خطأ: ملف الـ PDF فارغ!", isError: true);
+         return;
+      }
       await Printing.layoutPdf(
-        onLayout: (PdfPageFormat format) async => pdfDoc.save(),
-        name: 'Annexe_${widget.isAnnexe06 ? "06" : "05"}_${b.nomPrenom}.pdf',
+       onLayout: (PdfPageFormat format) async => pdfBytes,
+       name: 'Annexe_${widget.isAnnexe06 ? "06" : "05"}_${b.nomPrenom}.pdf',
       );
 
     } catch (e) { 
