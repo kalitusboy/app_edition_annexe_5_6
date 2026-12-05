@@ -13,7 +13,7 @@ dependencies:
   sqflite_common_ffi: ^2.3.0 
   path: ^1.8.3
   path_provider: ^2.1.1
-  syncfusion_flutter_pdf: ^23.1.36
+  syncfusion_flutter_pdf: ^28.2.6
   share_plus: ^7.2.1
   google_fonts: ^6.1.0
   intl: ^0.18.1
