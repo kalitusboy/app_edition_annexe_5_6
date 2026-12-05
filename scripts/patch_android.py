@@ -1,8 +1,4 @@
-"""Adapte le projet Android généré par `flutter create` :
- - Android Gradle Plugin 8.6 + Gradle 8.7 + compileSdk 35
- - Kotlin récent
- - désucrage Java (nécessaire pour certaines libs)
-"""
+"""Adapte le projet Android généré par `flutter create`"""
 import pathlib
 import re
 import shutil
@@ -23,83 +19,72 @@ def edit(path, fn):
     return True
 
 
-# 1) Kotlin
+# 1) Kotlin & AGP
 def kotlin_settings(s):
-    return re.sub(r'(org\.jetbrains\.kotlin\.android"\s+version\s+")[\d.]+(")',
-                  r"\g<1>%s\g<2>" % KOTLIN, s)
-
+    return re.sub(r'(org\.jetbrains\.kotlin\.android"\s+version\s+")[\d.]+(")', r"\g<1>%s\g<2>" % KOTLIN, s)
 
 def kotlin_legacy(s):
     return re.sub(r"(ext\.kotlin_version\s*=\s*')[\d.]+(')", r"\g<1>%s\g<2>" % KOTLIN, s)
 
-
 AGP = "8.6.0"
 GRADLE = "8.7"
-
 
 def agp_settings(s):
     return re.sub(r'(com\.android\.application"\s+version\s+")[\d.]+(")', r"\g<1>%s\g<2>" % AGP, s)
 
-
 def agp_legacy(s):
     return re.sub(r"(com\.android\.tools\.build:gradle:)[\d.]+", r"\g<1>%s" % AGP, s)
 
-
 edit("settings.gradle", agp_settings)
 edit("build.gradle", agp_legacy)
-edit("gradle/wrapper/gradle-wrapper.properties", lambda s: re.sub(
-    r"gradle-[\d.]+-(all|bin)\.zip", r"gradle-%s-all.zip" % GRADLE, s))
+edit("gradle/wrapper/gradle-wrapper.properties", lambda s: re.sub(r"gradle-[\d.]+-(all|bin)\.zip", r"gradle-%s-all.zip" % GRADLE, s))
 
 edit("settings.gradle", kotlin_settings)
-edit("settings.gradle.kts", lambda s: re.sub(
-    r'(org\.jetbrains\.kotlin\.android"\)?\s*version\s*"?)[\d.]+', r"\g<1>%s" % KOTLIN, s))
+edit("settings.gradle.kts", lambda s: re.sub(r'(org\.jetbrains\.kotlin\.android"\)?\s*version\s*"?)[\d.]+', r"\g<1>%s" % KOTLIN, s))
 edit("build.gradle", kotlin_legacy)
 
 
-# 2) Désucrage et compileSdk
-def desugar(s):
+# 2) Désucrage, compileSdk et NDK
+def build_gradle_patch(s):
     if "coreLibraryDesugaringEnabled" not in s:
         s = re.sub(r"(compileOptions\s*\{)", r"\1\n        coreLibraryDesugaringEnabled true", s, count=1)
+    
     if "desugar_jdk_libs" not in s:
         dep = "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'\n}\n"
         if re.search(r"^dependencies\s*\{", s, re.M):
-            s = re.sub(r"^(dependencies\s*\{)", r"\1\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'",
-                       s, count=1, flags=re.M)
+            s = re.sub(r"^(dependencies\s*\{)", r"\1\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'", s, count=1, flags=re.M)
         else:
             s += dep
+            
     # compileSdk 35
     s = re.sub(r"compileSdkVersion\s+flutter\.compileSdkVersion", "compileSdkVersion 35", s)
     s = re.sub(r"compileSdk\s*=?\s*flutter\.compileSdkVersion", "compileSdk = 35", s)
+    
+    # إضافة NDK Version
+    if "ndkVersion" not in s:
+        s = re.sub(r"(android\s*\{)", r'\1\n    ndkVersion = "26.1.10909125"', s, count=1)
+
     # Désactive lintVital
     if "checkReleaseBuilds" not in s:
         s = re.sub(r"(android\s*\{)", r"\1\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }", s, count=1)
     return s
 
+edit("app/build.gradle", build_gradle_patch)
+# في حال كان المشروع يستخدم kts
+edit("app/build.gradle.kts", build_gradle_patch)
 
-edit("app/build.gradle", desugar)
 
-
-# 3) Manifeste (Permissions de base)
-def manifest(s):
-    # لا نحتاج انترنت أو إشعارات في هذا التطبيق، لكن نترك الهيكل إن احتجته لاحقاً
-    perms = [] 
-    for perm in perms:
-        if perm not in s:
-            s = re.sub(r"(<manifest[^>]*>)", r'\1\n    <uses-permission android:name="%s"/>' % perm, s, count=1)
+# 3) Manifeste (Permissions) & Label
+def manifest_patch(s):
+    if 'android:label="' not in s:
+        s = re.sub(r"<application", '<application\n        android:label="Habitat Rural"', s, count=1)
+    else:
+        s = re.sub(r'android:label="[^"]*"', 'android:label="Habitat Rural"', s, count=1)
     return s
 
+edit("app/src/main/AndroidManifest.xml", manifest_patch)
 
-edit("app/src/main/AndroidManifest.xml", manifest)
-
-
-# 4) Nom de l'application
-def label(s):
-    return re.sub(r'android:label="[^"]*"', 'android:label="Habitat Rural"', s, count=1)
-
-
-edit("app/src/main/AndroidManifest.xml", label)
-
-# 5) Icônes (Si tu as mis des icônes dans assets/android_icons)
+# 4) Icônes Android
 icons = pathlib.Path("assets/android_icons")
 if icons.exists():
     for d in icons.iterdir():
