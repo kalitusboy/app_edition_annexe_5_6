@@ -13,6 +13,17 @@ class PdfGenerator {
 
   static String _formatDate(DateTime? date) => date != null ? DateFormat('dd/MM/yyyy').format(date) : '';
 
+  // دالة لتحميل الخط مع توفير خط بديل في حال فشل التحميل
+  static Future<pw.Font> _loadFont() async {
+    try {
+      final fontData = await rootBundle.load("assets/fonts/times.ttf");
+      return pw.Font.ttf(fontData);
+    } catch (e) {
+      print("⚠️ لم يتم العثور على الخط times.ttf، سيتم استخدام الخط الافتراضي.");
+      return pw.Font.times(); // خط بديل مدمج في المكتبة
+    }
+  }
+
   static Future<List<pw.Widget>> _buildBackground(String jsonPath, pw.Font font) async {
     final String jsonString = await rootBundle.loadString(jsonPath);
     final Map<String, dynamic> data = jsonDecode(jsonString);
@@ -22,7 +33,6 @@ class PdfGenerator {
       for (var item in data['vector_layout']) {
         if (item['type'] == 'rectangle' && item['rect_mm'] != null) {
           final r = item['rect_mm'];
-          // إجبار التحويل إلى double
           final w = (r['width'] as num).toDouble();
           final h = (r['height'] as num).toDouble();
           final x = (r['x'] as num).toDouble();
@@ -43,7 +53,6 @@ class PdfGenerator {
         } else if (item['type'] == 'line' && item['from_mm'] != null) {
           final start = item['from_mm'];
           final end = item['to_mm'];
-          // إجبار التحويل إلى double
           final x1 = (start[0] as num).toDouble();
           final y1 = (start[1] as num).toDouble();
           final x2 = (end[0] as num).toDouble();
@@ -56,8 +65,8 @@ class PdfGenerator {
             pw.Positioned(
               left: m(x1 < x2 ? x1 : x2), top: m(y1 < y2 ? y1 : y2),
               child: pw.Container(
-                width: m(w == 0 ? 0.3 : w), // خط عمودي
-                height: m(h == 0 ? 0.3 : h), // خط أفقي
+                width: m(w == 0 ? 0.3 : w),
+                height: m(h == 0 ? 0.3 : h),
                 color: PdfColors.black,
               ),
             )
@@ -126,8 +135,7 @@ class PdfGenerator {
     required bool isT1, required bool isT2, required DateTime? dateDemande, required String commune,
   }) async {
     final pdf = pw.Document();
-    final fontData = await rootBundle.load("assets/fonts/times.ttf");
-    final font = pw.Font.ttf(fontData);
+    final font = await _loadFont();
     final bgWidgets = await _buildBackground('assets/data/Annexe_05_fields.json', font);
 
     pdf.addPage(
@@ -135,6 +143,7 @@ class PdfGenerator {
         pageFormat: PdfPageFormat.a4, margin: pw.EdgeInsets.zero,
         build: (pw.Context context) {
           return pw.Stack(
+            fit: pw.StackFit.expand, // <--- إجبار الـ Stack على التمدد
             children: [
               ...bgWidgets,
               _buildData(b.code, 43.5, 23.6, 14, font, isBold: true, widthMm: 150),
@@ -151,6 +160,12 @@ class PdfGenerator {
               _buildData(_formatDate(dateDemande), 159.1, 214.0, 12, font),
               _buildCheckBox(isT1, 119.2, 109.0),
               _buildCheckBox(isT2, 148.8, 109.0),
+              
+              // نص تجريبي للتأكد من أن الصفحة ليست فارغة
+              pw.Positioned(
+                left: m(10), top: m(280),
+                child: pw.Text("SI VOUS VOYEZ CE TEXTE, LE PDF FONCTIONNE", style: pw.TextStyle(font: font, fontSize: 10, color: PdfColors.red)),
+              )
             ],
           );
         },
@@ -164,8 +179,7 @@ class PdfGenerator {
     required String wilaya, required String daira, required String commune,
   }) async {
     final pdf = pw.Document();
-    final fontData = await rootBundle.load("assets/fonts/times.ttf");
-    final font = pw.Font.ttf(fontData);
+    final font = await _loadFont();
     final b = req.beneficiaire;
     final bgWidgets = await _buildBackground('assets/data/Annexe_06_fields.json', font);
 
@@ -174,6 +188,7 @@ class PdfGenerator {
         pageFormat: PdfPageFormat.a4, margin: pw.EdgeInsets.zero,
         build: (pw.Context context) {
           return pw.Stack(
+            fit: pw.StackFit.expand, // <--- إجبار الـ Stack على التمدد
             children: [
               ...bgWidgets,
               _buildData(wilaya, 165.8, 27.3, 10, font, widthMm: 40),
@@ -203,6 +218,12 @@ class PdfGenerator {
               _buildData(_formatDate(req.datePV), 171.7, 175.0, 10, font),
               _buildCheckBox(logic.isT1, 54.3, 148.5),
               _buildCheckBox(logic.isT2, 144.5, 148.2),
+
+              // نص تجريبي للتأكد من أن الصفحة ليست فارغة
+              pw.Positioned(
+                left: m(10), top: m(280),
+                child: pw.Text("SI VOUS VOYEZ CE TEXTE, LE PDF FONCTIONNE", style: pw.TextStyle(font: font, fontSize: 10, color: PdfColors.red)),
+              )
             ],
           );
         },
