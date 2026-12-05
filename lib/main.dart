@@ -14,6 +14,7 @@ import 'services/logic_service.dart';
 import 'services/pdf_filler.dart';
 import 'services/settings_service.dart';
 import 'screens/settings_screen.dart';
+import 'models/annexe_logic.dart'; 
 
 void main() {
   if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
