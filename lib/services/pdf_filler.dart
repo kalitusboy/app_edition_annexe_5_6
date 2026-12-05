@@ -22,9 +22,10 @@ class PdfFiller {
       final field = form.fields[i];
       if (field != null && field.name == name && field is PdfComboBoxField) {
         try {
+          // سيقوم بتعيين القيمة. إذا لم تكن موجودة، سيتخطاها بدون أن ينهار التطبيق
           field.selectedValue = value;
         } catch (e) {
-          try { field.elements['/V'] = PdfString(value); } catch (_) {}
+          // تجاهل الخطأ إذا لم تتطابق القيمة تماماً
         }
       }
     }
@@ -45,7 +46,7 @@ class PdfFiller {
     required String montantLettre,
     required bool isT1,
     required bool isT2,
-    required DateTime? dateDemande, // أصبحت اختيارية (Null)
+    required DateTime? dateDemande,
   }) async {
     final ByteData data = await rootBundle.load('assets/templates/Annexe_05_Officiel.pdf');
     final PdfDocument document = PdfDocument(inputBytes: data.buffer.asUint8List());
@@ -57,7 +58,7 @@ class PdfFiller {
     _setAllText(form, 'Dernier_cinq_chiffre_code_beneficiare', b.last5);
     _setAllText(form, 'date_decision', _formatDate(b.dateDecision));
     _setAllText(form, 'Numero_ccp', b.numeroCcp);
-    _setAllText(form, 'date_demande', _formatDate(dateDemande)); // إذا كانت null ستكتب فارغة ""
+    _setAllText(form, 'date_demande', _formatDate(dateDemande)); 
     _setAllText(form, 'Commune', "DEUX BASSINS"); 
 
     _setAllCombo(form, 'Montant_en_chiffre', montantChiffre);
@@ -92,11 +93,8 @@ class PdfFiller {
     _setAllText(form, 'Dernier_cinq_chiffre_code_beneficiare', b.last5);
     _setAllText(form, 'date_decision', _formatDate(b.dateDecision));
     _setAllText(form, 'Date_visite', _formatDate(req.dateVisite));
-    
-    // بناءً على ملف JSON، هناك حقلان للتاريخ، سنملأهما بالتاريخ المختار أو نتركهما فارغين
     _setAllText(form, 'date_elaboration_de_pv', _formatDate(req.datePV));
     _setAllText(form, 'DATE_redaction', _formatDate(req.datePV)); 
-
     _setAllText(form, 'Numero_permis_de_construire', req.numeroPermis);
     _setAllText(form, 'Date_permis_de_construire', _formatDate(req.datePermis));
     
