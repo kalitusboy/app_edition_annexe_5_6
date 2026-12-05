@@ -8,18 +8,28 @@ import '../models/annexe_logic.dart';
 class PdfFiller {
   static String _formatDate(DateTime? date) => date != null ? DateFormat('dd/MM/yyyy').format(date) : '';
 
-  // دالة عبقرية تمر على كل الحقول وتملأها بذكاء
-  static void _fillForm(PdfForm form, Map<String, String> values) {
+  // دالة مساعدة لحذف المسافات والرموز لجعل المقارنة ذكية
+  static String _normalize(String s) {
+    return s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+  }
+
+  static void _fillFormSafe(PdfForm form, Map<String, String> values) {
+    // ترتيب المفاتيح بحيث نبحث عن الأطول أولاً (لتجنب التداخل بين الحقول)
+    final sortedKeys = values.keys.toList()..sort((a, b) => b.length.compareTo(a.length));
+
     for (int i = 0; i < form.fields.count; i++) {
       final field = form.fields[i];
       if (field == null || field.name == null) continue;
 
       final name = field.name!.trim();
+      final normalizedName = _normalize(name);
       
-      // البحث عن القيمة المطابقة (تطابق تام أو يبدأ بالاسم متبوعاً بشرطة سفلية)
       String? valueToSet;
-      for (final key in values.keys) {
-        if (name == key || name.startsWith('${key}_')) {
+      
+      // البحث الذكي: هل اسم الحقل يطابق أو يبدأ بالمفتاح (بعد حذف الرموز)؟
+      for (final key in sortedKeys) {
+        final normalizedKey = _normalize(key);
+        if (normalizedName == normalizedKey || normalizedName.startsWith(normalizedKey)) {
           valueToSet = values[key];
           break;
         }
@@ -27,34 +37,34 @@ class PdfFiller {
 
       if (valueToSet == null) continue;
 
-      // 1. تعبئة الحقول النصية
-      if (field is PdfTextBoxField) {
-        field.text = valueToSet;
-      } 
-      // 2. تعبئة القوائم المنسدلة (بحماية من الانهيار)
-      else if (field is PdfComboBoxField) {
-        try {
-          bool found = false;
-          // محاولة البحث عن العنصر في القائمة واختياره بالرقم (أكثر أماناً)
-          for (int j = 0; j < field.items.count; j++) {
-            if (field.items[j].text == valueToSet || field.items[j].value == valueToSet) {
-              field.selectedIndex = j;
-              found = true;
-              break;
+      // حماية كل حقل على حدة من الانهيار
+      try {
+        if (field is PdfTextBoxField) {
+          field.text = valueToSet;
+        } 
+        else if (field is PdfComboBoxField) {
+          bool success = false;
+          try {
+            for (int j = 0; j < field.items.count; j++) {
+              if (field.items[j].text == valueToSet || field.items[j].value == valueToSet) {
+                field.selectedIndex = j;
+                success = true;
+                break;
+              }
             }
+          } catch (_) {}
+
+          if (!success) {
+            try {
+              (field as dynamic).text = valueToSet;
+            } catch (_) {}
           }
-          // إذا لم يجده، يحاول إدخال النص مباشرة (قد يفشل في بعض الملفات التالفة)
-          if (!found) {
-            field.selectedValue = valueToSet; 
-          }
-        } catch (e) {
-          // إذا حدث خطأ في الملف، نتجاهله لكي لا يتوقف التطبيق
-          print('تخطي خطأ في الحقل $name: $e');
+        } 
+        else if (field is PdfCheckBoxField) {
+          field.isChecked = (valueToSet == 'true');
         }
-      } 
-      // 3. تعبئة مربعات الاختيار
-      else if (field is PdfCheckBoxField) {
-        field.isChecked = (valueToSet == 'true');
+      } catch (e) {
+        print('تخطي خطأ في الحقل $name: $e');
       }
     }
   }
@@ -79,14 +89,14 @@ class PdfFiller {
       'date_decision': _formatDate(b.dateDecision),
       'Numero_ccp': b.numeroCcp,
       'date_demande': _formatDate(dateDemande),
-      'Commune': "DEUX BASSINS", // سيتم ملء Commune و Commune_01 و Commune_02
+      'Commune': "DEUX BASSINS", 
       'Montant_en_chiffre': montantChiffre,
       'MONTANT_EN_LETTRE': montantLettre,
       'Premiere_TRANCHE': isT1.toString(),
       'Deuxième_TRANCHE': isT2.toString(),
     };
 
-    _fillForm(form, values);
+    _fillFormSafe(form, values);
 
     final bytes = await document.save();
     document.dispose();
@@ -107,8 +117,8 @@ class PdfFiller {
 
     final values = {
       'Wilaya': wilaya,
-      'Daira': daira,       // سيملأ Daira و Daira_01 و Daira_02
-      'Commune': commune,   // سيملأ Commune و Commune_01 و Commune_02 و Commune_03
+      'Daira': daira,
+      'Commune': commune,
       'Nom_subdivisionnaire': req.subdivisionnaire,
       'nom_prenom_prenom_pere_benificiare': b.nomPrenom,
       'adresse_beneficiare': b.adresse,
@@ -132,7 +142,7 @@ class PdfFiller {
       'Deuxième_tranche': logic.isT2.toString(),
     };
 
-    _fillForm(form, values);
+    _fillFormSafe(form, values);
 
     final bytes = await document.save();
     document.dispose();
