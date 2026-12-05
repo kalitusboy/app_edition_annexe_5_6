@@ -14,10 +14,8 @@ class DatabaseService {
   static Future<Database> _initDB() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, 'habitat_rural.db');
-
     return await openDatabase(
-      path,
-      version: 1,
+      path, version: 1,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE beneficiaires (
@@ -35,12 +33,7 @@ class DatabaseService {
 
   static Future<Beneficiaire?> searchByLast5(String last5) async {
     final db = await database;
-    final result = await db.query(
-      'beneficiaires',
-      where: 'code LIKE ?',
-      whereArgs: ['%$last5'],
-      limit: 1,
-    );
+    final result = await db.query('beneficiaires', where: 'code LIKE ?', whereArgs: ['%$last5'], limit: 1);
     if (result.isNotEmpty) return Beneficiaire.fromMap(result.first);
     return null;
   }

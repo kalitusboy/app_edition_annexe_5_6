@@ -37,6 +37,7 @@ class LogicService {
     logic.amountNum = NumberToFrenchWords.formatAmount(amount);
     logic.amountTxt = "${NumberToFrenchWords.convert(amount.toInt())} DINARS (EN LETTRES)";
 
+    // العلاقة بين نوع البناء ومستوى الأشغال (كما في C#)
     if (request.building == BuildingType.Talia) {
       logic.rubrique1 = "ACHEVEMENT DES POTEAUX";
       logic.rubrique2 = "ACHEVEMENT DE PLANCHER";

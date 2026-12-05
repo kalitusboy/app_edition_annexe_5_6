@@ -11,15 +11,9 @@ class NumberToFrenchWords {
     int thousand = (num % 1000000) ~/ 1000;
     int rest = num % 1000;
 
-    if (million > 0) {
-      result += (million == 1 ? "UN MILLION" : "${_below1000(million)} MILLIONS") + " ";
-    }
-    if (thousand > 0) {
-      result += (thousand == 1 ? "MILLE" : "${_below1000(thousand)} MILLE") + " ";
-    }
-    if (rest > 0) {
-      result += _below1000(rest);
-    }
+    if (million > 0) result += (million == 1 ? "UN MILLION" : "${_below1000(million)} MILLIONS") + " ";
+    if (thousand > 0) result += (thousand == 1 ? "MILLE" : "${_below1000(thousand)} MILLE") + " ";
+    if (rest > 0) result += _below1000(rest);
     return result.trim();
   }
 
@@ -27,13 +21,9 @@ class NumberToFrenchWords {
     String res = "";
     int h = n ~/ 100;
     int r = n % 100;
-    
     if (h > 0) {
-      if (h == 1) {
-        res += "CENT";
-      } else {
-        res += "${_units[h]} CENT${(r == 0 && h > 1) ? "S" : ""}";
-      }
+      if (h == 1) res += "CENT";
+      else res += "${_units[h]} CENT${(r == 0 && h > 1) ? "S" : ""}";
     }
     if (r > 0) {
       if (res.isNotEmpty) res += " ";
@@ -44,13 +34,9 @@ class NumberToFrenchWords {
         res += _tens[t] + (u == 1 && t == 7 ? " ET " : "-") + _units[10 + u];
       } else {
         res += _tens[t];
-        if (u == 1 && t < 8) {
-          res += " ET UN";
-        } else if (u > 0) {
-          res += "-${_units[u]}";
-        } else if (t == 8) {
-          res += "S";
-        }
+        if (u == 1 && t < 8) res += " ET UN";
+        else if (u > 0) res += "-${_units[u]}";
+        else if (t == 8) res += "S";
       }
     }
     return res;
@@ -58,8 +44,6 @@ class NumberToFrenchWords {
 
   static String formatAmount(double num) {
     final formatter = NumberFormat("#,##0.00", "fr_FR");
-    String formatted = formatter.format(num);
-    // استبدال الفواصل والمسافات لتطابق النموذج الرسمي (مثال: 420.000.00)
-    return formatted.replaceAll(" ", ".").replaceAll(",", ".");
+    return formatter.format(num).replaceAll(" ", ".").replaceAll(",", ".");
   }
 }

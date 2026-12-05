@@ -21,22 +21,16 @@ class Beneficiaire {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'code': code,
-      'nomPrenom': nomPrenom,
-      'adresse': adresse,
-      'numeroCcp': numeroCcp,
+      'id': id, 'code': code, 'nomPrenom': nomPrenom,
+      'adresse': adresse, 'numeroCcp': numeroCcp,
       'dateDecision': DateFormat('yyyy-MM-dd').format(dateDecision),
     };
   }
 
   factory Beneficiaire.fromMap(Map<String, dynamic> map) {
     return Beneficiaire(
-      id: map['id'],
-      code: map['code'],
-      nomPrenom: map['nomPrenom'],
-      adresse: map['adresse'],
-      numeroCcp: map['numeroCcp'],
+      id: map['id'], code: map['code'], nomPrenom: map['nomPrenom'],
+      adresse: map['adresse'], numeroCcp: map['numeroCcp'],
       dateDecision: DateTime.parse(map['dateDecision']),
     );
   }
