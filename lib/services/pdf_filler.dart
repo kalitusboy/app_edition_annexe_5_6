@@ -8,7 +8,6 @@ import '../models/annexe_logic.dart';
 class PdfFiller {
   static String _formatDate(DateTime? date) => date != null ? DateFormat('dd/MM/yyyy').format(date) : '';
 
-  // تملأ كل الحقول التي تحمل نفس الاسم (مثل البلدية المكررة 3 مرات)
   static void _setAllText(PdfForm form, String name, String value) {
     for (int i = 0; i < form.fields.count; i++) {
       final field = form.fields[i];
@@ -18,7 +17,6 @@ class PdfFiller {
     }
   }
 
-  // حماية القوائم المنسدلة من الانهيار
   static void _setAllCombo(PdfForm form, String name, String value) {
     for (int i = 0; i < form.fields.count; i++) {
       final field = form.fields[i];
@@ -26,7 +24,6 @@ class PdfFiller {
         try {
           field.selectedValue = value;
         } catch (e) {
-          // إذا فشل الاختيار، نجبر النص على الظهور
           try { field.elements['/V'] = PdfString(value); } catch (_) {}
         }
       }
@@ -48,7 +45,7 @@ class PdfFiller {
     required String montantLettre,
     required bool isT1,
     required bool isT2,
-    required DateTime dateDemande,
+    required DateTime? dateDemande, // أصبحت اختيارية (Null)
   }) async {
     final ByteData data = await rootBundle.load('assets/templates/Annexe_05_Officiel.pdf');
     final PdfDocument document = PdfDocument(inputBytes: data.buffer.asUint8List());
@@ -60,7 +57,7 @@ class PdfFiller {
     _setAllText(form, 'Dernier_cinq_chiffre_code_beneficiare', b.last5);
     _setAllText(form, 'date_decision', _formatDate(b.dateDecision));
     _setAllText(form, 'Numero_ccp', b.numeroCcp);
-    _setAllText(form, 'date_demande', _formatDate(dateDemande)); 
+    _setAllText(form, 'date_demande', _formatDate(dateDemande)); // إذا كانت null ستكتب فارغة ""
     _setAllText(form, 'Commune', "DEUX BASSINS"); 
 
     _setAllCombo(form, 'Montant_en_chiffre', montantChiffre);
@@ -87,14 +84,19 @@ class PdfFiller {
     final b = req.beneficiaire;
 
     _setAllText(form, 'Wilaya', wilaya);
-    _setAllText(form, 'Daira', daira); // ستملأ الحقلين 01 و 02
-    _setAllText(form, 'Commune', commune); // ستملأ الحقول 01 و 02 و 03
+    _setAllText(form, 'Daira', daira);
+    _setAllText(form, 'Commune', commune);
     _setAllText(form, 'Nom_subdivisionnaire', req.subdivisionnaire);
     _setAllText(form, 'nom_prenom_prenom_pere_benificiare', b.nomPrenom);
     _setAllText(form, 'adresse_beneficiare', b.adresse);
     _setAllText(form, 'Dernier_cinq_chiffre_code_beneficiare', b.last5);
     _setAllText(form, 'date_decision', _formatDate(b.dateDecision));
     _setAllText(form, 'Date_visite', _formatDate(req.dateVisite));
+    
+    // بناءً على ملف JSON، هناك حقلان للتاريخ، سنملأهما بالتاريخ المختار أو نتركهما فارغين
+    _setAllText(form, 'date_elaboration_de_pv', _formatDate(req.datePV));
+    _setAllText(form, 'DATE_redaction', _formatDate(req.datePV)); 
+
     _setAllText(form, 'Numero_permis_de_construire', req.numeroPermis);
     _setAllText(form, 'Date_permis_de_construire', _formatDate(req.datePermis));
     
