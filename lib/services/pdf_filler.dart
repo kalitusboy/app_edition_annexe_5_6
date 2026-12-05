@@ -22,7 +22,6 @@ class PdfFiller {
       final field = form.fields[i];
       if (field != null && field.name == name && field is PdfComboBoxField) {
         field.selectedValue = value; 
-        // تم حذف السطر الذي كان يسبب الخطأ: field.text = value;
       }
     }
   }
