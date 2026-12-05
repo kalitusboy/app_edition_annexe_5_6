@@ -14,7 +14,9 @@ class NumberToFrenchWords {
     if (million > 0) result += (million == 1 ? "UN MILLION" : "${_below1000(million)} MILLIONS") + " ";
     if (thousand > 0) result += (thousand == 1 ? "MILLE" : "${_below1000(thousand)} MILLE") + " ";
     if (rest > 0) result += _below1000(rest);
-    return result.trim();
+    
+    // استبدال الشرطات بمسافات لتناسب قوائم PDF
+    return result.trim().replaceAll('-', ' ');
   }
 
   static String _below1000(int n) {
@@ -36,7 +38,7 @@ class NumberToFrenchWords {
         res += _tens[t];
         if (u == 1 && t < 8) res += " ET UN";
         else if (u > 0) res += "-${_units[u]}";
-        else if (t == 8) res += "S";
+        // تم حذف حرف S من هنا ليتطابق مع الـ PDF
       }
     }
     return res;
