@@ -5,6 +5,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:printing/printing.dart';
+import 'package:pdf/pdf.dart'; 
 import 'package:pdf/widgets.dart' as pw;
 
 import 'models/beneficiaire.dart';
