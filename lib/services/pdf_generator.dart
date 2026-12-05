@@ -1,0 +1,207 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:intl/intl.dart';
+import '../models/beneficiaire.dart';
+import '../models/annexe_request.dart';
+import '../models/annexe_logic.dart';
+
+class PdfGenerator {
+  static const double mmToPt = 2.83465;
+  static double m(double mm) => mm * mmToPt;
+
+  static String _formatDate(DateTime? date) => date != null ? DateFormat('dd/MM/yyyy').format(date) : '';
+
+  // رسم الخلفية من JSON
+  static Future<List<pw.Widget>> _buildBackground(String jsonPath, pw.Font font) async {
+    final String jsonString = await rootBundle.loadString(jsonPath);
+    final Map<String, dynamic> data = jsonDecode(jsonString);
+    final List<pw.Widget> widgets = [];
+
+    // 1. المستطيلات والخطوط
+    if (data['vector_layout'] != null) {
+      for (var item in data['vector_layout']) {
+        if (item['type'] == 'rectangle' && item['rect_mm'] != null) {
+          final r = item['rect_mm'];
+          // رسم المستطيلات الكبيرة (الجداول) بحدود سوداء، والخطوط الصغيرة كتعبئة
+          widgets.add(
+            pw.Positioned(
+              left: m(r['x']), top: m(r['y']),
+              child: pw.Container(
+                width: m(r['width']), height: m(r['height']),
+                decoration: pw.BoxDecoration(
+                  color: (r['width'] > 5 || r['height'] > 5) ? null : PdfColors.black,
+                  border: (r['width'] > 5 || r['height'] > 5) ? pw.Border.all(width: 0.5) : null,
+                ),
+              ),
+            )
+          );
+        } else if (item['type'] == 'line' && item['from_mm'] != null) {
+          final start = item['from_mm'];
+          final end = item['to_mm'];
+          widgets.add(
+            pw.Positioned(
+              left: m(start[0]), top: m(start[1]),
+              child: pw.CustomPaint(
+                size: PdfPoint((end[0] - start[0]).abs() * mmToPt, (end[1] - start[1]).abs() * mmToPt),
+                painter: (PdfGraphics canvas, PdfPoint size) {
+                  canvas
+                    ..setColor(PdfColors.black)
+                    ..setLineWidth(0.5)
+                    ..moveTo(0, 0)
+                    ..lineTo(size.x, size.y)
+                    ..strokePath();
+                },
+              ),
+            )
+          );
+        }
+      }
+    }
+
+    // 2. النصوص الثابتة
+    if (data['static_text_spans'] != null) {
+      for (var item in data['static_text_spans']) {
+        final bbox = item['bbox_mm'];
+        final text = item['text'];
+        final fontSize = (item['font_size_pt'] ?? 10).toDouble();
+        final isBold = (item['font'] ?? '').toString().contains('Bold');
+
+        if (text.toString().trim().isEmpty) continue;
+
+        widgets.add(
+          pw.Positioned(
+            left: m(bbox[0]), top: m(bbox[1]),
+            child: pw.Text(
+              text,
+              style: pw.TextStyle(
+                font: font, fontSize: fontSize,
+                fontWeight: isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
+              ),
+            ),
+          )
+        );
+      }
+    }
+    return widgets;
+  }
+
+  // دالة كتابة البيانات
+  static pw.Widget _buildData(String text, double xMm, double yMm, double fontSize, pw.Font font, {bool isBold = false, double? widthMm}) {
+    if (text.trim().isEmpty) return pw.SizedBox();
+    return pw.Positioned(
+      left: m(xMm), top: m(yMm),
+      child: pw.Container(
+        width: widthMm != null ? m(widthMm) : null,
+        child: pw.Text(
+          text,
+          style: pw.TextStyle(font: font, fontSize: fontSize, fontWeight: isBold ? pw.FontWeight.bold : pw.FontWeight.normal),
+          maxLines: 3, overflow: pw.TextOverflow.visible,
+        ),
+      ),
+    );
+  }
+
+  // دالة مربعات الاختيار
+  static pw.Widget _buildCheckBox(bool isChecked, double xMm, double yMm) {
+    return pw.Positioned(
+      left: m(xMm), top: m(yMm),
+      child: pw.Container(
+        width: m(5), height: m(5),
+        decoration: pw.BoxDecoration(border: pw.Border.all(width: 0.8)),
+        child: isChecked ? pw.Center(child: pw.Text('X', style: pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold))) : pw.SizedBox(),
+      ),
+    );
+  }
+
+  static Future<pw.Document> generateAnnexe05({
+    required Beneficiaire b, required String montantChiffre, required String montantLettre,
+    required bool isT1, required bool isT2, required DateTime? dateDemande, required String commune,
+  }) async {
+    final pdf = pw.Document();
+    final fontData = await rootBundle.load("assets/fonts/times.ttf");
+    final font = pw.Font.ttf(fontData);
+    final bgWidgets = await _buildBackground('assets/data/Annexe_05_fields.json', font);
+
+    pdf.addPage(
+      pw.Page(
+        pageFormat: PdfPageFormat.a4, margin: pw.EdgeInsets.zero,
+        build: (pw.Context context) {
+          return pw.Stack(
+            children: [
+              ...bgWidgets,
+              _buildData(b.code, 43.5, 23.6, 14, font, isBold: true, widthMm: 150),
+              _buildData(b.nomPrenom, 39.2, 44.1, 12, font, widthMm: 120),
+              _buildData(b.adresse, 54.1, 53.9, 12, font, widthMm: 60),
+              _buildData(b.last5, 17.3, 68.9, 12, font),
+              _buildData(_formatDate(b.dateDecision), 50.5, 68.9, 12, font),
+              _buildData(commune, 121.6, 54.6, 12, font),
+              _buildData(commune, 156.2, 96.9, 12, font),
+              _buildData(commune, 122.6, 214.0, 12, font),
+              _buildData(montantChiffre, 101.7, 117.5, 12, font, isBold: true),
+              _buildData(montantLettre, 39.7, 128.0, 11, font, widthMm: 120),
+              _buildData(b.numeroCcp, 107.5, 139.7, 12, font),
+              _buildData(_formatDate(dateDemande), 159.1, 214.0, 12, font),
+              _buildCheckBox(isT1, 119.2, 109.0),
+              _buildCheckBox(isT2, 148.8, 109.0),
+            ],
+          );
+        },
+      ),
+    );
+    return pdf;
+  }
+
+  static Future<pw.Document> generateAnnexe06({
+    required AnnexeRequest req, required AnnexeLogic logic,
+    required String wilaya, required String daira, required String commune,
+  }) async {
+    final pdf = pw.Document();
+    final fontData = await rootBundle.load("assets/fonts/times.ttf");
+    final font = pw.Font.ttf(fontData);
+    final b = req.beneficiaire;
+    final bgWidgets = await _buildBackground('assets/data/Annexe_06_fields.json', font);
+
+    pdf.addPage(
+      pw.Page(
+        pageFormat: PdfPageFormat.a4, margin: pw.EdgeInsets.zero,
+        build: (pw.Context context) {
+          return pw.Stack(
+            children: [
+              ...bgWidgets,
+              _buildData(wilaya, 165.8, 27.3, 10, font, widthMm: 40),
+              _buildData(daira, 38.1, 33.1, 10, font, widthMm: 55),
+              _buildData(daira, 47.9, 44.6, 10, font, widthMm: 50),
+              _buildData(commune, 161.3, 33.4, 10, font, widthMm: 40),
+              _buildData(commune, 145.5, 57.0, 10, font, widthMm: 35),
+              _buildData(commune, 169.3, 70.8, 10, font, widthMm: 40),
+              _buildData(commune, 129.8, 175.8, 10, font, widthMm: 35),
+              _buildData(req.subdivisionnaire, 42.6, 38.0, 10, font, widthMm: 30),
+              _buildData(_formatDate(req.dateVisite), 81.5, 50.2, 10, font),
+              _buildData(b.adresse, 97.9, 57.5, 10, font, widthMm: 35),
+              _buildData(b.nomPrenom, 57.3, 60.8, 10, font, widthMm: 60),
+              _buildData(b.last5, 179.1, 61.7, 10, font),
+              _buildData(_formatDate(b.dateDecision), 21.9, 66.0, 10, font),
+              _buildData(req.numeroPermis, 68.4, 70.6, 10, font),
+              _buildData(_formatDate(req.datePermis), 92.2, 71.2, 10, font),
+              _buildData(logic.rubrique1, 60.9, 83.3, 9, font, widthMm: 60),
+              _buildData(logic.pct1Num, 59.7, 92.2, 9, font),
+              _buildData(logic.pct1Txt, 59.9, 99.6, 9, font),
+              _buildData(req.observation1, 59.5, 107.9, 9, font, widthMm: 60),
+              _buildData(logic.rubrique2, 126.9, 83.9, 9, font, widthMm: 60),
+              _buildData(logic.pct2Num, 127.3, 92.2, 9, font),
+              _buildData(logic.pct2Txt, 128.0, 99.8, 9, font),
+              _buildData(req.observation2, 128.5, 108.4, 9, font, widthMm: 60),
+              _buildData(req.observationComp, 13.2, 163.3, 10, font, widthMm: 180),
+              _buildData(_formatDate(req.datePV), 171.7, 175.0, 10, font),
+              _buildCheckBox(logic.isT1, 54.3, 148.5),
+              _buildCheckBox(logic.isT2, 144.5, 148.2),
+            ],
+          );
+        },
+      ),
+    );
+    return pdf;
+  }
+}
