@@ -1,0 +1,2178 @@
+{
+  "document": "ANNEXE N°06 (OFFICIEL)",
+  "source_file": "Annexe_06_Officiel.pdf",
+  "page_count": 1,
+  "page": {
+    "width_mm": 209.903,
+    "height_mm": 296.686,
+    "format": "A4",
+    "coordinate_system": "millimetres; origin (0,0) at top-left; x increases right; y increases down",
+    "pdf_page_size_points": [
+      595.0,
+      841.0
+    ]
+  },
+  "interactive_fields": [
+    {
+      "id": "Wilaya_01",
+      "pdf_field_name": "Wilaya",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 165.872,
+        "y": 27.378,
+        "width": 41.118,
+        "height": 7.761,
+        "right": 206.99,
+        "bottom": 35.139
+      },
+      "rect_pdf_points": [
+        470.189,
+        77.607,
+        586.743,
+        99.607
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Daira_01",
+      "pdf_field_name": "Daira",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 38.178,
+        "y": 33.128,
+        "width": 58.72,
+        "height": 7.761,
+        "right": 96.897,
+        "bottom": 40.89
+      },
+      "rect_pdf_points": [
+        108.22,
+        93.907,
+        274.669,
+        115.907
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Commune_01",
+      "pdf_field_name": "Commune",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 161.365,
+        "y": 33.408,
+        "width": 41.863,
+        "height": 7.761,
+        "right": 203.228,
+        "bottom": 41.169
+      },
+      "rect_pdf_points": [
+        457.412,
+        94.7,
+        576.079,
+        116.7
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Nom_subdivisionnaire_01",
+      "pdf_field_name": "Nom_subdivisionnaire",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 42.692,
+        "y": 38.097,
+        "width": 33.138,
+        "height": 7.761,
+        "right": 75.831,
+        "bottom": 45.858
+      },
+      "rect_pdf_points": [
+        121.018,
+        107.992,
+        214.953,
+        129.992
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Daira_02",
+      "pdf_field_name": "Daira",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 47.986,
+        "y": 44.622,
+        "width": 52.917,
+        "height": 7.761,
+        "right": 100.903,
+        "bottom": 52.383
+      },
+      "rect_pdf_points": [
+        136.024,
+        126.487,
+        286.024,
+        148.487
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Date_visite_01",
+      "pdf_field_name": "Date_visite",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 81.571,
+        "y": 50.251,
+        "width": 31.75,
+        "height": 7.761,
+        "right": 113.321,
+        "bottom": 58.012
+      },
+      "rect_pdf_points": [
+        231.224,
+        142.443,
+        321.224,
+        164.443
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "adresse_beneficiare_01",
+      "pdf_field_name": "adresse_beneficiare",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 97.96,
+        "y": 57.522,
+        "width": 38.806,
+        "height": 7.761,
+        "right": 136.765,
+        "bottom": 65.283
+      },
+      "rect_pdf_points": [
+        277.681,
+        163.053,
+        387.681,
+        185.053
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Commune_02",
+      "pdf_field_name": "Commune",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 145.591,
+        "y": 57.076,
+        "width": 35.278,
+        "height": 7.761,
+        "right": 180.869,
+        "bottom": 64.837
+      },
+      "rect_pdf_points": [
+        412.699,
+        161.789,
+        512.699,
+        183.789
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "nom_prenom_prenom_pere_benificiare_01",
+      "pdf_field_name": "nom_prenom_prenom_pere_benificiare",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 57.335,
+        "y": 60.826,
+        "width": 62.528,
+        "height": 11.049,
+        "right": 119.863,
+        "bottom": 71.875
+      },
+      "rect_pdf_points": [
+        162.524,
+        172.42,
+        339.77,
+        203.741
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Dernier_cinq_chiffre_code_beneficiare_01",
+      "pdf_field_name": "Dernier_cinq_chiffre_code_beneficiare",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 179.111,
+        "y": 61.766,
+        "width": 28.222,
+        "height": 7.761,
+        "right": 207.333,
+        "bottom": 69.527
+      },
+      "rect_pdf_points": [
+        507.716,
+        175.085,
+        587.716,
+        197.085
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "date_decision_01",
+      "pdf_field_name": "date_decision",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 21.981,
+        "y": 66.088,
+        "width": 35.278,
+        "height": 7.761,
+        "right": 57.259,
+        "bottom": 73.849
+      },
+      "rect_pdf_points": [
+        62.309,
+        187.336,
+        162.309,
+        209.336
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Numero_permis_de_construire_01",
+      "pdf_field_name": "Numero_permis_de_construire",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 68.491,
+        "y": 70.655,
+        "width": 19.579,
+        "height": 7.761,
+        "right": 88.07,
+        "bottom": 78.416
+      },
+      "rect_pdf_points": [
+        194.149,
+        200.282,
+        249.647,
+        222.282
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Date_permis_de_construire_01",
+      "pdf_field_name": "Date_permis_de_construire",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 92.281,
+        "y": 71.236,
+        "width": 24.331,
+        "height": 7.761,
+        "right": 116.612,
+        "bottom": 78.997
+      },
+      "rect_pdf_points": [
+        261.583,
+        201.93,
+        330.553,
+        223.93
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Commune_03",
+      "pdf_field_name": "Commune",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 169.375,
+        "y": 70.894,
+        "width": 40.528,
+        "height": 7.761,
+        "right": 209.903,
+        "bottom": 78.655
+      },
+      "rect_pdf_points": [
+        480.117,
+        200.959,
+        595.0,
+        222.959
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Type_de_travaux_1_tranche_01",
+      "pdf_field_name": "Type_de_travaux_1_tranche",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 60.909,
+        "y": 83.336,
+        "width": 67.174,
+        "height": 8.242,
+        "right": 128.083,
+        "bottom": 91.577
+      },
+      "rect_pdf_points": [
+        172.655,
+        236.227,
+        363.069,
+        259.59
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Type_de_travaux_2_tranche_01",
+      "pdf_field_name": "Type_de_travaux_2_tranche",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 126.963,
+        "y": 83.923,
+        "width": 69.363,
+        "height": 7.761,
+        "right": 196.326,
+        "bottom": 91.684
+      },
+      "rect_pdf_points": [
+        359.894,
+        237.892,
+        556.515,
+        259.892
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Pourcentage_de_travaux_1_tranche_en_chiffre_01",
+      "pdf_field_name": "Pourcentage_de_travaux_1_tranche_en_chiffre",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 59.787,
+        "y": 92.253,
+        "width": 67.975,
+        "height": 7.387,
+        "right": 127.762,
+        "bottom": 99.641
+      },
+      "rect_pdf_points": [
+        169.476,
+        261.505,
+        362.161,
+        282.446
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Pourcentage_de_travaux_2_tranche_en_chiffre_01",
+      "pdf_field_name": "Pourcentage_de_travaux_2_tranche_en_chiffre",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 127.336,
+        "y": 92.2,
+        "width": 69.377,
+        "height": 7.729,
+        "right": 196.714,
+        "bottom": 99.929
+      },
+      "rect_pdf_points": [
+        360.954,
+        261.354,
+        557.614,
+        283.262
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Pourcentage_de_travaux_1_tranche_en_lettre_01",
+      "pdf_field_name": "Pourcentage_de_travaux_1_tranche_en_lettre",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 59.999,
+        "y": 99.682,
+        "width": 68.086,
+        "height": 9.437,
+        "right": 128.085,
+        "bottom": 109.12
+      },
+      "rect_pdf_points": [
+        170.077,
+        282.564,
+        363.077,
+        309.316
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Pourcentage_de_travaux_2_tranche_en_lettre_01",
+      "pdf_field_name": "Pourcentage_de_travaux_2_tranche_en_lettre",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 128.031,
+        "y": 99.836,
+        "width": 67.968,
+        "height": 8.797,
+        "right": 195.999,
+        "bottom": 108.633
+      },
+      "rect_pdf_points": [
+        362.921,
+        282.999,
+        555.586,
+        307.935
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Observation_1_tranche_01",
+      "pdf_field_name": "Observation_1_tranche",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 59.544,
+        "y": 107.928,
+        "width": 67.733,
+        "height": 9.224,
+        "right": 127.278,
+        "bottom": 117.152
+      },
+      "rect_pdf_points": [
+        168.787,
+        305.938,
+        360.787,
+        332.085
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Observation_2_tranche_01",
+      "pdf_field_name": "Observation_2_tranche",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 128.511,
+        "y": 108.433,
+        "width": 67.733,
+        "height": 7.408,
+        "right": 196.245,
+        "bottom": 115.841
+      },
+      "rect_pdf_points": [
+        364.284,
+        307.369,
+        556.284,
+        328.369
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Premiere_tranche_01",
+      "pdf_field_name": "Premiere_tranche",
+      "type": "CheckBox",
+      "value_in_source_pdf": "X",
+      "rect_mm": {
+        "x": 54.315,
+        "y": 148.524,
+        "width": 5.644,
+        "height": 5.644,
+        "right": 59.959,
+        "bottom": 154.169
+      },
+      "rect_pdf_points": [
+        153.963,
+        421.013,
+        169.963,
+        437.013
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Deuxième_tranche_01",
+      "pdf_field_name": "Deuxième_tranche",
+      "type": "CheckBox",
+      "value_in_source_pdf": "X",
+      "rect_mm": {
+        "x": 144.597,
+        "y": 148.227,
+        "width": 5.644,
+        "height": 5.644,
+        "right": 150.242,
+        "bottom": 153.872
+      },
+      "rect_pdf_points": [
+        409.882,
+        420.171,
+        425.882,
+        436.171
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Observation_complimentaire_01",
+      "pdf_field_name": "Observation_complimentaire",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 13.297,
+        "y": 163.398,
+        "width": 184.223,
+        "height": 18.496,
+        "right": 197.521,
+        "bottom": 181.895
+      },
+      "rect_pdf_points": [
+        37.693,
+        463.176,
+        559.901,
+        515.607
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "Commune_04",
+      "pdf_field_name": "Commune",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 129.804,
+        "y": 175.888,
+        "width": 35.278,
+        "height": 7.408,
+        "right": 165.082,
+        "bottom": 183.296
+      },
+      "rect_pdf_points": [
+        367.948,
+        498.58,
+        467.948,
+        519.58
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    },
+    {
+      "id": "date_elaboration_de_pv_01",
+      "pdf_field_name": "date_elaboration_de_pv",
+      "type": "Text",
+      "value_in_source_pdf": "",
+      "rect_mm": {
+        "x": 171.799,
+        "y": 175.083,
+        "width": 36.737,
+        "height": 8.562,
+        "right": 208.536,
+        "bottom": 183.645
+      },
+      "rect_pdf_points": [
+        486.988,
+        496.297,
+        591.125,
+        520.568
+      ],
+      "note": "Coordinates are PDF widget bounds; origin is top-left after page normalization."
+    }
+  ],
+  "vector_layout": [
+    {
+      "type": "line",
+      "from_mm": [
+        14.484,
+        28.016
+      ],
+      "to_mm": [
+        200.305,
+        28.016
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        14.995,
+        57.283
+      ],
+      "to_mm": [
+        79.502,
+        57.283
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        14.995,
+        82.321
+      ],
+      "to_mm": [
+        71.026,
+        82.321
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        83.73
+      ],
+      "to_mm": [
+        60.049,
+        83.73
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        91.959
+      ],
+      "to_mm": [
+        60.049,
+        91.959
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.092,
+        83.642
+      ],
+      "to_mm": [
+        13.092,
+        92.047
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        83.642
+      ],
+      "to_mm": [
+        59.961,
+        92.047
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        83.73
+      ],
+      "to_mm": [
+        127.481,
+        83.73
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        91.959
+      ],
+      "to_mm": [
+        127.481,
+        91.959
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        83.642
+      ],
+      "to_mm": [
+        127.393,
+        92.047
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        83.73
+      ],
+      "to_mm": [
+        196.781,
+        83.73
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        91.959
+      ],
+      "to_mm": [
+        196.781,
+        91.959
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        196.692,
+        83.642
+      ],
+      "to_mm": [
+        196.692,
+        92.047
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        100.188
+      ],
+      "to_mm": [
+        60.049,
+        100.188
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.092,
+        92.047
+      ],
+      "to_mm": [
+        13.092,
+        100.276
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        92.047
+      ],
+      "to_mm": [
+        59.961,
+        100.276
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        100.188
+      ],
+      "to_mm": [
+        127.481,
+        100.188
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        92.047
+      ],
+      "to_mm": [
+        127.393,
+        100.276
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        100.188
+      ],
+      "to_mm": [
+        196.781,
+        100.188
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        196.692,
+        92.047
+      ],
+      "to_mm": [
+        196.692,
+        100.276
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        108.416
+      ],
+      "to_mm": [
+        60.049,
+        108.416
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.092,
+        100.276
+      ],
+      "to_mm": [
+        13.092,
+        108.504
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        100.276
+      ],
+      "to_mm": [
+        59.961,
+        108.504
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        108.416
+      ],
+      "to_mm": [
+        127.481,
+        108.416
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        100.276
+      ],
+      "to_mm": [
+        127.393,
+        108.504
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        108.416
+      ],
+      "to_mm": [
+        196.781,
+        108.416
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        196.692,
+        100.276
+      ],
+      "to_mm": [
+        196.692,
+        108.504
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        116.645
+      ],
+      "to_mm": [
+        60.049,
+        116.645
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.092,
+        108.504
+      ],
+      "to_mm": [
+        13.092,
+        116.733
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        108.504
+      ],
+      "to_mm": [
+        59.961,
+        116.733
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.961,
+        116.645
+      ],
+      "to_mm": [
+        127.481,
+        116.645
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        108.504
+      ],
+      "to_mm": [
+        127.393,
+        116.733
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        127.393,
+        116.645
+      ],
+      "to_mm": [
+        196.781,
+        116.645
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        196.692,
+        108.504
+      ],
+      "to_mm": [
+        196.692,
+        116.733
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        14.995,
+        126.864
+      ],
+      "to_mm": [
+        155.285,
+        126.864
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        131.093
+      ],
+      "to_mm": [
+        110.002,
+        131.093
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        139.322
+      ],
+      "to_mm": [
+        110.002,
+        139.322
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.092,
+        131.005
+      ],
+      "to_mm": [
+        13.092,
+        139.41
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        109.914,
+        131.005
+      ],
+      "to_mm": [
+        109.914,
+        139.41
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        109.914,
+        131.093
+      ],
+      "to_mm": [
+        197.415,
+        131.093
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        109.914,
+        139.322
+      ],
+      "to_mm": [
+        197.415,
+        139.322
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        197.327,
+        131.005
+      ],
+      "to_mm": [
+        197.327,
+        139.41
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        147.55
+      ],
+      "to_mm": [
+        110.002,
+        147.55
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.092,
+        139.41
+      ],
+      "to_mm": [
+        13.092,
+        147.638
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        109.914,
+        139.41
+      ],
+      "to_mm": [
+        109.914,
+        147.638
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        109.914,
+        147.55
+      ],
+      "to_mm": [
+        197.415,
+        147.55
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        197.327,
+        139.41
+      ],
+      "to_mm": [
+        197.327,
+        147.638
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.004,
+        155.779
+      ],
+      "to_mm": [
+        110.002,
+        155.779
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        13.092,
+        147.638
+      ],
+      "to_mm": [
+        13.092,
+        155.867
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        109.914,
+        147.638
+      ],
+      "to_mm": [
+        109.914,
+        155.867
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        109.914,
+        155.779
+      ],
+      "to_mm": [
+        197.415,
+        155.779
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        197.327,
+        147.638
+      ],
+      "to_mm": [
+        197.327,
+        155.867
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        14.995,
+        198.225
+      ],
+      "to_mm": [
+        35.346,
+        198.225
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        14.995,
+        227.774
+      ],
+      "to_mm": [
+        42.64,
+        227.774
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        54.315,
+        148.524
+      ],
+      "to_mm": [
+        59.959,
+        154.169
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        59.959,
+        148.524
+      ],
+      "to_mm": [
+        54.315,
+        154.169
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        144.597,
+        148.227
+      ],
+      "to_mm": [
+        150.242,
+        153.872
+      ]
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        150.242,
+        148.227
+      ],
+      "to_mm": [
+        144.597,
+        153.872
+      ]
+    }
+  ],
+  "static_text_spans": [
+    {
+      "text": "ANNEXE N",
+      "font": "Type3 (5 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        93.439,
+        10.816,
+        114.544,
+        15.397
+      ]
+    },
+    {
+      "text": "°06",
+      "font": "Type3 (6 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        114.548,
+        10.816,
+        121.345,
+        15.397
+      ]
+    },
+    {
+      "text": "PROCES VERBAL DE CONSTAT D",
+      "font": "Type3 (5 0 R)",
+      "font_size_pt": 13.99,
+      "bbox_mm": [
+        40.632,
+        16.176,
+        109.915,
+        21.11
+      ]
+    },
+    {
+      "text": "’",
+      "font": "Type3 (7 0 R)",
+      "font_size_pt": 13.99,
+      "bbox_mm": [
+        109.914,
+        16.122,
+        111.004,
+        21.056
+      ]
+    },
+    {
+      "text": "AVANCEMENT DES TRAVAUX",
+      "font": "Type3 (5 0 R)",
+      "font_size_pt": 13.99,
+      "bbox_mm": [
+        111.006,
+        16.176,
+        174.149,
+        21.11
+      ]
+    },
+    {
+      "text": "-",
+      "font": "Type3 (7 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        89.087,
+        21.919,
+        90.603,
+        26.501
+      ]
+    },
+    {
+      "text": "HABITAT RURAL",
+      "font": "Type3 (5 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        90.602,
+        21.97,
+        124.175,
+        26.551
+      ]
+    },
+    {
+      "text": "-",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        124.186,
+        22.147,
+        125.707,
+        27.518
+      ]
+    },
+    {
+      "text": "DIRECTION",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        28.138,
+        37.884,
+        33.509
+      ]
+    },
+    {
+      "text": "DE",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        39.909,
+        28.138,
+        45.574,
+        33.509
+      ]
+    },
+    {
+      "text": "LOGEMENT",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        48.596,
+        28.96,
+        71.712,
+        33.542
+      ]
+    },
+    {
+      "text": "DE LA WILAYA DE",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        129.225,
+        28.138,
+        165.373,
+        33.509
+      ]
+    },
+    {
+      "text": "DAIRA DE",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        34.323,
+        34.738,
+        39.694
+      ]
+    },
+    {
+      "text": "COMMUNE DE :",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        129.56,
+        34.323,
+        160.213,
+        39.694
+      ]
+    },
+    {
+      "text": "JE SOUSSIGNE",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        40.508,
+        42.861,
+        45.878
+      ]
+    },
+    {
+      "text": "AGISSANT EN QUALITE DE SUBDIVISIONNAIRE DE LOGEMENT",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        75.132,
+        40.508,
+        199.427,
+        45.878
+      ]
+    },
+    {
+      "text": "DE LA DAIRA DE",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        46.692,
+        47.706,
+        52.063
+      ]
+    },
+    {
+      "text": ".",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        79.273,
+        46.692,
+        80.212,
+        52.063
+      ]
+    },
+    {
+      "text": "1-CERTIFIE AVOIR VISITE CE JOUR:",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        14.995,
+        52.895,
+        79.49,
+        57.852
+      ]
+    },
+    {
+      "text": " .......................",
+      "font": "Type3 (10 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        79.49,
+        52.812,
+        106.627,
+        57.041
+      ]
+    },
+    {
+      "text": "…",
+      "font": "Type3 (11 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        106.689,
+        52.684,
+        109.865,
+        56.913
+      ]
+    },
+    {
+      "text": "LE PROJET DE :NOUVELLE CONSTRUCTION D’UN",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        109.879,
+        52.895,
+        199.185,
+        57.852
+      ]
+    },
+    {
+      "text": "LOGEMENT RURAL",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        14.995,
+        58.815,
+        50.127,
+        63.773
+      ]
+    },
+    {
+      "text": "SITUE : A LA",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        51.997,
+        58.815,
+        74.595,
+        63.773
+      ]
+    },
+    {
+      "text": "FRACTION :",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        76.471,
+        58.815,
+        97.939,
+        63.773
+      ]
+    },
+    {
+      "text": "CNE :",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        135.551,
+        58.815,
+        145.284,
+        63.773
+      ]
+    },
+    {
+      "text": "ET",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        180.852,
+        58.815,
+        185.791,
+        63.773
+      ]
+    },
+    {
+      "text": "APPARTENANT A MR :",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        14.995,
+        63.889,
+        56.161,
+        68.847
+      ]
+    },
+    {
+      "text": "TITULAIRE DE LA DECISION № :",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        119.2,
+        63.889,
+        178.057,
+        68.847
+      ]
+    },
+    {
+      "text": "DU",
+      "font": "Type3 (14 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        14.995,
+        67.954,
+        20.532,
+        72.183
+      ]
+    },
+    {
+      "text": ":",
+      "font": "Type3 (11 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        20.545,
+        67.908,
+        21.657,
+        72.136
+      ]
+    },
+    {
+      "text": "RELATIVE A L",
+      "font": "Type3 (14 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        56.137,
+        67.954,
+        81.751,
+        72.183
+      ]
+    },
+    {
+      "text": "’",
+      "font": "Type3 (11 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        81.757,
+        67.908,
+        82.692,
+        72.136
+      ]
+    },
+    {
+      "text": "AIDE DE L",
+      "font": "Type3 (14 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        82.691,
+        67.954,
+        101.309,
+        72.183
+      ]
+    },
+    {
+      "text": "’",
+      "font": "Type3 (11 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        101.315,
+        67.908,
+        102.25,
+        72.136
+      ]
+    },
+    {
+      "text": "ETAT A L",
+      "font": "Type3 (14 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        102.249,
+        67.954,
+        119.105,
+        72.183
+      ]
+    },
+    {
+      "text": "’",
+      "font": "Type3 (11 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        119.111,
+        67.908,
+        120.046,
+        72.136
+      ]
+    },
+    {
+      "text": "HABITA RURAL",
+      "font": "Type3 (14 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        120.045,
+        67.954,
+        148.531,
+        72.183
+      ]
+    },
+    {
+      "text": "PERMIS DE CONSTRUIRE N",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        14.995,
+        73.74,
+        64.74,
+        77.969
+      ]
+    },
+    {
+      "text": "°",
+      "font": "Type3 (15 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        64.736,
+        72.819,
+        66.225,
+        77.048
+      ]
+    },
+    {
+      "text": ":",
+      "font": "Type3 (16 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        67.203,
+        72.771,
+        68.315,
+        77.0
+      ]
+    },
+    {
+      "text": "DU",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        86.937,
+        73.74,
+        92.475,
+        77.969
+      ]
+    },
+    {
+      "text": "DELIVRE PAR LA COMMUNE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        116.698,
+        73.74,
+        168.69,
+        77.969
+      ]
+    },
+    {
+      "text": "2",
+      "font": "Type3 (17 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        14.995,
+        77.722,
+        17.333,
+        81.951
+      ]
+    },
+    {
+      "text": "-",
+      "font": "Type3 (16 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        17.338,
+        77.722,
+        18.738,
+        81.951
+      ]
+    },
+    {
+      "text": "ATTESTE AVOIR CONSTATE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        18.748,
+        78.691,
+        69.912,
+        82.92
+      ]
+    },
+    {
+      "text": ":",
+      "font": "Cambria",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        69.916,
+        77.933,
+        71.033,
+        82.89
+      ]
+    },
+    {
+      "text": "RUBRIQUE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        25.743,
+        84.64,
+        47.296,
+        89.221
+      ]
+    },
+    {
+      "text": "EN CHIFRE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        25.567,
+        92.868,
+        47.473,
+        97.449
+      ]
+    },
+    {
+      "text": "EN LETTRES",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        23.998,
+        101.097,
+        49.049,
+        105.678
+      ]
+    },
+    {
+      "text": "OBSERVATIONS",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        20.633,
+        109.325,
+        52.397,
+        113.906
+      ]
+    },
+    {
+      "text": "3-",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        122.106,
+        19.053,
+        127.477
+      ]
+    },
+    {
+      "text": "DECLARE QUE LE BENEFICIAIRE OUVRE DROIT AU VERSEMENT DE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        19.047,
+        122.928,
+        153.052,
+        127.509
+      ]
+    },
+    {
+      "text": ":",
+      "font": "Type3 (16 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        154.07,
+        121.878,
+        155.274,
+        126.459
+      ]
+    },
+    {
+      "text": "1",
+      "font": "Type3 (17 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        130.952,
+        17.528,
+        135.533
+      ]
+    },
+    {
+      "text": "ERE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 8.39,
+      "bbox_mm": [
+        17.532,
+        130.961,
+        22.773,
+        133.921
+      ]
+    },
+    {
+      "text": "TRANCHE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        23.787,
+        132.002,
+        43.684,
+        136.583
+      ]
+    },
+    {
+      "text": "2",
+      "font": "Type3 (17 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        112.821,
+        130.952,
+        115.355,
+        135.533
+      ]
+    },
+    {
+      "text": "EME",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 8.39,
+      "bbox_mm": [
+        115.358,
+        130.961,
+        121.181,
+        133.921
+      ]
+    },
+    {
+      "text": "TRANCHE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        122.195,
+        132.002,
+        142.092,
+        136.583
+      ]
+    },
+    {
+      "text": "60 % DE L’AIDE",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        139.409,
+        46.297,
+        144.78
+      ]
+    },
+    {
+      "text": "40 % DE L’AIDE",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        111.817,
+        139.409,
+        143.119,
+        144.78
+      ]
+    },
+    {
+      "text": "(*) mettre une croix dans la case correspondante.",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        155.866,
+        111.188,
+        161.237
+      ]
+    },
+    {
+      "text": "OBSERVATIONS COMPLEMENTAIRES",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        162.062,
+        89.099,
+        166.643
+      ]
+    },
+    {
+      "text": ":",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        89.105,
+        161.24,
+        90.314,
+        166.611
+      ]
+    },
+    {
+      "text": "……………………………………………………………………………………………………………………………………………",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        166.614,
+        197.565,
+        171.985
+      ]
+    },
+    {
+      "text": "………………………………………………………………………………………………….",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        171.988,
+        143.397,
+        177.359
+      ]
+    },
+    {
+      "text": "FAIT à",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        116.292,
+        177.362,
+        129.047,
+        182.733
+      ]
+    },
+    {
+      "text": "LE :",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        163.725,
+        177.362,
+        171.031,
+        182.733
+      ]
+    },
+    {
+      "text": " ………………..",
+      "font": "Type3 (11 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        171.031,
+        177.134,
+        194.596,
+        181.715
+      ]
+    },
+    {
+      "text": "NOM ET PRENOM",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        186.237,
+        50.14,
+        190.818
+      ]
+    },
+    {
+      "text": ":",
+      "font": "Type3 (16 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        51.169,
+        185.187,
+        52.373,
+        189.768
+      ]
+    },
+    {
+      "text": "QUALITE",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        194.289,
+        33.112,
+        198.87
+      ]
+    },
+    {
+      "text": ":",
+      "font": "Type3 (16 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        34.13,
+        193.239,
+        35.335,
+        197.82
+      ]
+    },
+    {
+      "text": " Charge",
+      "font": "Cambria",
+      "font_size_pt": 10.99,
+      "bbox_mm": [
+        35.335,
+        194.137,
+        47.968,
+        198.681
+      ]
+    },
+    {
+      "text": "du suivi",
+      "font": "Cambria",
+      "font_size_pt": 10.99,
+      "bbox_mm": [
+        49.671,
+        194.137,
+        62.73,
+        198.681
+      ]
+    },
+    {
+      "text": "a la subdivision",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        64.577,
+        193.467,
+        94.938,
+        198.838
+      ]
+    },
+    {
+      "text": "Visa technique de la direction du",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 11.99,
+      "bbox_mm": [
+        130.247,
+        194.561,
+        189.226,
+        198.79
+      ]
+    },
+    {
+      "text": "Signature :",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        201.519,
+        36.027,
+        206.89
+      ]
+    },
+    {
+      "text": "Logement ou de l",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        142.405,
+        202.341,
+        175.979,
+        206.923
+      ]
+    },
+    {
+      "text": "’",
+      "font": "Type3 (16 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        175.971,
+        201.291,
+        176.984,
+        205.872
+      ]
+    },
+    {
+      "text": "APC",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        176.993,
+        202.341,
+        185.03,
+        206.923
+      ]
+    },
+    {
+      "text": ".",
+      "font": "Cambria",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        185.028,
+        201.519,
+        185.967,
+        206.89
+      ]
+    },
+    {
+      "text": "Pièce annexe",
+      "font": "Type3 (9 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        14.995,
+        223.838,
+        40.414,
+        228.419
+      ]
+    },
+    {
+      "text": ":",
+      "font": "Type3 (16 0 R)",
+      "font_size_pt": 12.99,
+      "bbox_mm": [
+        41.425,
+        222.788,
+        42.63,
+        227.369
+      ]
+    },
+    {
+      "text": "- Copie du permis de construire pour la première tranche",
+      "font": "Cambria",
+      "font_size_pt": 10.99,
+      "bbox_mm": [
+        14.995,
+        228.39,
+        109.374,
+        232.935
+      ]
+    }
+  ],
+  "implementation_notes": [
+    "Extracted from the OFFICIAL clean blank Annexe 06 PDF (vierge).",
+    "No leftover beneficiary data, no old check marks, no duplicated text layers.",
+    "Widget rectangles are the real AcroForm field bounds of the official form.",
+    "Field names match the application variable names exactly."
+  ]
+}
